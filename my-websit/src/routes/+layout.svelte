@@ -7,6 +7,7 @@
 	let logoVisible = $state(true);
 
 	onMount(() => {
+		/** @type {number | undefined} */
 		let idleTimer;
 		const idleDelay = 2200;
 
@@ -61,7 +62,8 @@
 	.site-logo {
 		position: fixed;
 		top: 32px;
-		left: 32px;
+		right: 32px;
+		left: auto;
 		width: clamp(160px, 18vw, 240px);
 		height: auto;
 		image-rendering: pixelated;
@@ -78,7 +80,8 @@
 	@media (max-width: 700px) {
 		.site-logo {
 			top: 16px;
-			left: 16px;
+			right: 16px;
+			left: auto;
 			width: 150px;
 		}
 	}
