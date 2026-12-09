@@ -1,58 +1,97 @@
 
 <script>
-  import Sidebar from '#lib/components/Sidebar.svelte';
+	let { children } = $props();
+	import logoUrl from '../lib/assets/Sprite-0024.png';
+	import '@fontsource-variable/handjet/elsh.css';
+	import { asset } from '$app/paths';
+	import { onMount } from 'svelte';
 
-  let { children } = $props();
+	let logoVisible = $state(true);
+
+	onMount(() => {
+		/** @type {number | undefined} */
+		let idleTimer;
+		const idleDelay = 2200;
+
+		const handleActivity = () => {
+			logoVisible = false;
+			window.clearTimeout(idleTimer);
+			idleTimer = window.setTimeout(() => {
+				logoVisible = true;
+			}, idleDelay);
+		};
+
+		const activityEvents = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'];
+		activityEvents.forEach((eventName) => {
+			window.addEventListener(eventName, handleActivity, { passive: true });
+		});
+
+		return () => {
+			window.clearTimeout(idleTimer);
+			activityEvents.forEach((eventName) => {
+				window.removeEventListener(eventName, handleActivity);
+			});
+		};
+	});
 </script>
 
-<div class="website">
-  <Sidebar />
+<svelte:head>
+	<link rel="icon" type="image/png" href={asset('favicon.png')} />
+	<link rel="apple-touch-icon" href={asset('favicon.png')} />
+	<link rel="manifest" href={asset('manifest.webmanifest')} />
+</svelte:head>
 
-  <main>
-    {@render children()}
-  </main>
-</div>
+<main>
+	<img class:logo-hidden={!logoVisible} class="site-logo" src={logoUrl} alt="WEBPET" />
+	{@render children()}
+</main>
 
 <style>
-  :global(*) {
-    box-sizing: border-box;
-  }
+	:global(*) {
+		box-sizing: border-box;
+	}
 
-  :global(html) {
-    font-family: 'Geo', sans-serif;
-  }
+	:global(body) {
+		margin: 0;
+		min-height: 100vh;
+		font-family: 'Handjet Variable', sans-serif;
+		font-variation-settings: 'ELSH' 2;
+		background-color: #f8f8f8;
+		background-image: url('/pixel-background.svg');
+		background-repeat: repeat;
+	}
 
-  :global(body) {
-    margin: 0;
-    background: #000;
-    color: #f3f3ff;
-  }
+	main {
+		display: grid;
+		min-height: 100vh;
+		padding: 16px;
+		place-items: center;
+	}
 
-  .website {
-    display: flex;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-    background-color: #000;
-    background-image: linear-gradient(
-      to bottom,
-      transparent 0 6px,
-      rgb(255 255 255 / 6%) 6px 7px
-    );
-    background-size: 100% 7px;
-    background-repeat: repeat;
-  }
+	.site-logo {
+		position: fixed;
+		top: 32px;
+		right: 32px;
+		left: auto;
+		width: clamp(160px, 18vw, 240px);
+		height: auto;
+		image-rendering: pixelated;
+		z-index: 10;
+		opacity: .75;
+		transition: opacity 320ms ease;
+	}
 
-  main {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-    background: transparent;
-    color: #f3f3ff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
+	.site-logo.logo-hidden {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	@media (max-width: 700px) {
+		.site-logo {
+			top: 16px;
+			right: 16px;
+			left: auto;
+			width: 150px;
+		}
+	}
 </style>
