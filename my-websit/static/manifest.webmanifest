@@ -1,0 +1,18 @@
+{
+	"name": "WEBPET Demo",
+	"short_name": "WEBPET",
+	"description": "Meet your WEBPET.",
+	"start_url": "./",
+	"scope": "./",
+	"display": "standalone",
+	"background_color": "#f8f8f8",
+	"theme_color": "#f8f8f8",
+	"icons": [
+		{
+			"src": "./favicon.png",
+			"sizes": "320x320",
+			"type": "image/png",
+			"purpose": "any"
+		}
+	]
+}

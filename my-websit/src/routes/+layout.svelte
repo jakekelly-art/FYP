@@ -2,6 +2,8 @@
 <script>
 	let { children } = $props();
 	import logoUrl from '../lib/assets/Sprite-0024.png';
+	import '@fontsource-variable/handjet/elsh.css';
+	import { asset } from '$app/paths';
 	import { onMount } from 'svelte';
 
 	let logoVisible = $state(true);
@@ -33,8 +35,14 @@
 	});
 </script>
 
+<svelte:head>
+	<link rel="icon" type="image/png" href={asset('favicon.png')} />
+	<link rel="apple-touch-icon" href={asset('favicon.png')} />
+	<link rel="manifest" href={asset('manifest.webmanifest')} />
+</svelte:head>
+
 <main>
-	<img class:logo-hidden={!logoVisible} class="site-logo" src={logoUrl} alt="WEB PET" />
+	<img class:logo-hidden={!logoVisible} class="site-logo" src={logoUrl} alt="WEBPET" />
 	{@render children()}
 </main>
 
@@ -46,7 +54,8 @@
 	:global(body) {
 		margin: 0;
 		min-height: 100vh;
-		font-family: 'Handjet', sans-serif;
+		font-family: 'Handjet Variable', sans-serif;
+		font-variation-settings: 'ELSH' 2;
 		background-color: #f8f8f8;
 		background-image: url('/pixel-background.svg');
 		background-repeat: repeat;

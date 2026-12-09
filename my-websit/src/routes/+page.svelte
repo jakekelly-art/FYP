@@ -136,6 +136,7 @@
 	let hunger = $state(100);
 	let eating = $state(false);
 	let barking = $state(false);
+	let barkRequested = $state(false);
 	let currency = $state(100);
 	let isGrown = $state(false);
 	let menuOpen = $state(false);
@@ -577,7 +578,7 @@
 				dropping === null &&
 				droppingsSheet.complete &&
 				droppingsSheet.naturalWidth &&
-				Math.random() < 1.01
+				Math.random() < 0.1
 			) {
 				spawnDropping();
 			}
@@ -759,6 +760,11 @@
 
 			const delta = previousTime === undefined ? 0 : Math.min((time - previousTime) / 1000, 0.05);
 			previousTime = time;
+
+			if (barkRequested && !eating && state !== 'barking') {
+				barkRequested = false;
+				startBarking();
+			}
 
 			if (eating) {
 				if (!wasEating) {
@@ -975,7 +981,12 @@
 </script>
 
 <svelte:head>
-	<title>Pet Canvas</title>
+	<title>WEBPET — Demo</title>
+	<meta
+		name="description"
+		content="Meet your pixel pet in WEBPET, a cozy virtual pet game demo."
+	/>
+	<meta name="theme-color" content="#f8f8f8" />
 </svelte:head>
 
 <section
@@ -1277,7 +1288,13 @@
 			>
 				<img src={actionSpriteTwo} alt="" />
 			</button>
-			<button class="action-button" type="button" aria-label="Action 3">
+			<button
+				class="action-button"
+				type="button"
+				aria-label="Ask your pet to bark"
+				disabled={eating || barking}
+				onclick={() => (barkRequested = true)}
+			>
 				<img src={actionSpriteThree} alt="" />
 			</button>
 			<button class="action-button" type="button" aria-label="Empty action slot 4" disabled></button>
@@ -1467,7 +1484,7 @@
 		border-radius: 0;
 		background: #111;
 		color: #fff;
-		font-family: 'Handjet', sans-serif;
+		font-family: 'Handjet Variable', sans-serif;
 		font-size: 40px;
 		line-height: 1;
 		cursor: pointer;

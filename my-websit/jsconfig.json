@@ -4,5 +4,6 @@
 		"strict": true,
 		"ignoreDeprecations": "6.0"
 	},
-	"include": ["src", "vite.config.js"]
+	"include": ["src", "vite.config.js"],
+	"exclude": ["src/service-worker.js"]
 }
